@@ -1,0 +1,32 @@
+{
+  "name": "KRNBRY Street Fest",
+  "short_name": "Street Fest",
+  "description": "A tiny retro runner by KRNBRY Studio. Run the street festival and collect food stamps from 12 cultures.",
+  "id": "/play/",
+  "start_url": "/play/",
+  "scope": "/play/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#150910",
+  "theme_color": "#2e0f1a",
+  "icons": [
+    {
+      "src": "/play/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/play/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/play/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
