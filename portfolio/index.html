@@ -3159,7 +3159,7 @@ const PORTFOLIO = {
     const d = [{ id: 'home', name: 'HOME', ne: 'घर', kind: 'Documentary', colour: 'navy', ids: ['AZvDm9CV8zY'], match: ['grandmother', 'grandfather', 'grandparent', 'buwa', 'muwa', 'aama', 'hajur', 'one home'], description: 'A spoken-word documentary about my grandparents, and the home they built.' }];
     const spare = ['pink', 'plum', 'sky', 'forest', 'ochre'];
     (series || []).forEach((s, i) => d.push({ id: s.id || ('s' + i), name: s.name, kind: 'Original series', colour: spare[i % spare.length], ids: s.ids || [], match: s.match || [], exclude: s.exclude || [], description: s.description || '' }));
-    d.push({ id: 'woven-frequencies', name: 'Woven Frequencies', kind: 'Interview series', colour: 'plum', ids: [], match: ['woven frequencies', 'gerard faya'], description: 'Our interview show with artists from multicultural Australia: the music, where it comes from, and the stories woven through it. With a game or two along the way.' });
+    d.push({ id: 'woven-frequencies', name: 'Woven Frequencies', kind: 'Interview series', status: 'production', stage: 4, colour: 'plum', ids: ['8Mr2WTA-x-U'], match: ['woven frequencies', 'gerard faya'], description: 'Our interview show with artists from multicultural Australia: the music, where it comes from, and the stories woven through it. With a game or two along the way.', note: 'Episode 1 with Gerard Faya is on its way' });
     d.push({ id: 'where-we-work', name: 'Where We Work', ne: 'काम', kind: 'Documentary', status: 'production', stage: 2, colour: 'mint', ids: [], match: ['where we work'], description: 'Following rural and culturally diverse health workers across Australia: why they chose rural practice, and what their communities gain.', note: 'Made for the Australian Youth Film Festival' });
     return d;
   }
@@ -4000,7 +4000,7 @@ const PORTFOLIO = {
   const film = document.getElementById('rtFilm'); if (!film || !window.krnFilmData) return;
   let cur = { id: 'AZvDm9CV8zY', title: 'HOME | A film about my grandparents | KRNBRY Studio' };
   film.onclick = () => window.krnPlay && window.krnPlay(cur);
-  window.krnFilmData().then(({ all, featured }) => {
+  window.krnFilmData().then(({ all, featured, fcfg }) => {
     const v = featured[0] || all.find(x => !x.short);
     if (v && v.id !== cur.id) {
       cur = v;
@@ -4015,7 +4015,9 @@ const PORTFOLIO = {
     } else if (v) cur = v;
     const wfBox = document.getElementById('rtWfVids');
     if (wfBox) {
-      const wf = all.filter(x => /woven frequencies|gerard faya/i.test(x.title || '')).slice(0, 3);
+      const wfP = ((fcfg && fcfg.projects) || []).find(p => p.id === 'woven-frequencies') || { ids: ['8Mr2WTA-x-U'], match: ['woven frequencies', 'gerard faya'] };
+      const wfM = (wfP.match || []).map(k => String(k).toLowerCase()).filter(Boolean);
+      const wf = all.filter(x => (wfP.ids || []).includes(x.id) || wfM.some(k => (x.title || '').toLowerCase().includes(k))).slice(0, 3);
       if (wf.length) {
         wfBox.innerHTML = '';
         wf.forEach(x => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Play ' + x.title);
