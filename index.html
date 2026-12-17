@@ -1566,6 +1566,21 @@ mark,.hl{background:var(--blush);color:inherit}
 .rt-short{display:block;width:clamp(180px,19vw,260px);text-decoration:none;color:var(--ink);text-align:left;cursor:pointer}
 .rt-short img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;background:var(--paper-2)}
 .rt-short span{display:block;margin-top:12px;font-size:15px;line-height:1.4}
+.rt-wf{background:#3B1F3F;color:#F4E9F0;padding:13vh 0}
+.rt-wf .rt-knot{background:#F4A7B9;border-color:#F4A7B9}
+.rt-wf-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(30px,5vw,80px);align-items:center}
+.rt-wf-k{font-size:15px;color:#F4A7B9;margin:0 0 18px}
+.rt-wf-t{font-family:var(--disp);font-weight:800;font-size:clamp(54px,7vw,112px);line-height:.88;letter-spacing:-.055em;margin:0}
+.rt-wf-p{font-size:18px;line-height:1.6;max-width:480px;color:rgba(244,233,240,.82);margin:24px 0 0}
+.rt-wf-a{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.rt-wf .rt-wf-b{background:#F4A7B9;border-color:#F4A7B9;color:#3B1F3F}.rt-wf .rt-wf-b:hover{background:#F4E9F0;border-color:#F4E9F0;color:#3B1F3F}
+.rt-wf .rt-wf-q{color:#F4E9F0;border-color:transparent}.rt-wf .rt-wf-q:hover{background:transparent;color:#F4A7B9}
+.rt-wf-svg{width:100%;height:auto;overflow:visible}
+.rt-wf-svg path{fill:none;stroke:#F4A7B9;stroke-width:2;stroke-linecap:round;opacity:.85;stroke-dasharray:14 10;animation:rtWave 6s linear infinite;animation-delay:var(--d)}
+.rt-wf-svg path:nth-child(even){stroke:#F4E9F0;opacity:.55;animation-direction:reverse}
+@keyframes rtWave{to{stroke-dashoffset:-240}}
+@media (max-width:760px){.rt-wf-g{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.rt-wf-svg path{animation:none}}
 .rt-dark{background:var(--ink);color:var(--paper);padding:14vh 0}
 .rt-dark .rt-link{color:var(--pink)}
 .rt-val{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 60px;align-items:baseline;padding:34px 0;border-top:1px solid #3a3230}
@@ -1884,6 +1899,20 @@ html.pf-dark .grain{opacity:.03}
 </div>
  </section>
 
+
+ <section class="rt-sec rt-wf">
+  <div class="rt-wrap"><span class="rt-knot" aria-hidden="true"></span>
+   <div class="rt-wf-g">
+    <div class="rt-rv">
+     <p class="rt-wf-k">Interview series · In production</p>
+     <h2 class="rt-wf-t">Woven<br>Frequencies</h2>
+     <p class="rt-wf-p">Our new interview show with artists from multicultural Australia. The music, where it comes from, and the stories woven through it, with a game or two along the way.</p>
+     <p class="rt-wf-a"><a class="rt-btn rt-wf-b" href="/portfolio">Follow the series →</a><a class="rt-btn rt-btn-q rt-wf-q" href="/contact?about=Woven%20Frequencies">Want to be on the show?</a></p>
+    </div>
+    <svg class="rt-wf-svg" viewBox="0 0 600 300" aria-hidden="true"><path d="M0 123.0 L6 123.2 L12 123.6 L18 124.4 L24 125.4 L30 126.7 L36 128.2 L42 130.0 L48 131.9 L54 133.9 L60 136.0 L66 138.2 L72 140.4 L78 142.6 L84 144.7 L90 146.7 L96 148.5 L102 150.1 L108 151.5 L114 152.6 L120 153.4 L126 153.9 L132 154.1 L138 153.9 L144 153.4 L150 152.5 L156 151.3 L162 149.7 L168 147.9 L174 145.7 L180 143.3 L186 140.6 L192 137.7 L198 134.7 L204 131.6 L210 128.3 L216 125.1 L222 121.9 L228 118.7 L234 115.7 L240 112.8 L246 110.1 L252 107.6 L258 105.3 L264 103.4 L270 101.7 L276 100.4 L282 99.4 L288 98.8 L294 98.5 L300 98.5 L306 98.9 L312 99.6 L318 100.5 L324 101.7 L330 103.1 L336 104.8 L342 106.5 L348 108.4 L354 110.4 L360 112.3 L366 114.3 L372 116.2 L378 118.0 L384 119.6 L390 121.1 L396 122.3 L402 123.3 L408 124.0 L414 124.5 L420 124.7 L426 124.5 L432 124.1 L438 123.3 L444 122.2 L450 120.9 L456 119.3 L462 117.5 L468 115.4 L474 113.2 L480 110.9 L486 108.4 L492 106.0 L498 103.5 L504 101.0 L510 98.6 L516 96.4 L522 94.3 L528 92.5 L534 90.8 L540 89.5 L546 88.4 L552 87.7 L558 87.3 L564 87.3 L570 87.6 L576 88.3 L582 89.3 L588 90.7 L594 92.4 L600 94.4" style="--d:0.00s"></path><path d="M0 132.0 L6 133.9 L12 136.0 L18 138.2 L24 140.5 L30 142.9 L36 145.2 L42 147.5 L48 149.7 L54 151.7 L60 153.4 L66 154.9 L72 156.1 L78 156.9 L84 157.4 L90 157.5 L96 157.1 L102 156.4 L108 155.2 L114 153.6 L120 151.5 L126 149.1 L132 146.4 L138 143.3 L144 140.0 L150 136.4 L156 132.6 L162 128.7 L168 124.7 L174 120.6 L180 116.6 L186 112.7 L192 109.0 L198 105.4 L204 102.1 L210 99.1 L216 96.4 L222 94.1 L228 92.2 L234 90.7 L240 89.7 L246 89.1 L252 88.9 L258 89.2 L264 90.0 L270 91.1 L276 92.6 L282 94.5 L288 96.7 L294 99.1 L300 101.8 L306 104.6 L312 107.5 L318 110.5 L324 113.5 L330 116.4 L336 119.3 L342 121.9 L348 124.4 L354 126.6 L360 128.5 L366 130.0 L372 131.3 L378 132.1 L384 132.6 L390 132.7 L396 132.4 L402 131.7 L408 130.7 L414 129.3 L420 127.7 L426 125.7 L432 123.5 L438 121.2 L444 118.7 L450 116.1 L456 113.5 L462 110.9 L468 108.4 L474 106.1 L480 103.9 L486 102.0 L492 100.3 L498 99.0 L504 98.1 L510 97.5 L516 97.3 L522 97.6 L528 98.3 L534 99.4 L540 101.0 L546 103.0 L552 105.4 L558 108.1 L564 111.2 L570 114.6 L576 118.2 L582 122.1 L588 126.1 L594 130.1 L600 134.2" style="--d:0.35s"></path><path d="M0 141.0 L6 143.6 L12 146.0 L18 148.2 L24 150.1 L30 151.7 L36 152.9 L42 153.7 L48 154.0 L54 153.9 L60 153.3 L66 152.2 L72 150.6 L78 148.5 L84 146.0 L90 143.1 L96 139.8 L102 136.2 L108 132.3 L114 128.2 L120 123.9 L126 119.5 L132 115.2 L138 110.8 L144 106.6 L150 102.5 L156 98.7 L162 95.2 L168 92.0 L174 89.3 L180 87.0 L186 85.2 L192 83.9 L198 83.2 L204 83.0 L210 83.4 L216 84.3 L222 85.8 L228 87.7 L234 90.2 L240 93.0 L246 96.3 L252 99.9 L258 103.7 L264 107.8 L270 112.0 L276 116.3 L282 120.6 L288 124.9 L294 129.0 L300 133.0 L306 136.6 L312 140.0 L318 143.1 L324 145.7 L330 147.9 L336 149.7 L342 151.0 L348 151.8 L354 152.1 L360 152.0 L366 151.4 L372 150.3 L378 148.9 L384 147.1 L390 145.0 L396 142.7 L402 140.1 L408 137.5 L414 134.7 L420 131.9 L426 129.2 L432 126.7 L438 124.3 L444 122.2 L450 120.3 L456 118.9 L462 117.8 L468 117.2 L474 117.0 L480 117.3 L486 118.1 L492 119.5 L498 121.3 L504 123.6 L510 126.3 L516 129.5 L522 133.1 L528 137.0 L534 141.2 L540 145.6 L546 150.2 L552 154.9 L558 159.6 L564 164.3 L570 168.9 L576 173.3 L582 177.5 L588 181.4 L594 184.9 L600 188.1" style="--d:0.70s"></path><path d="M0 150.0 L6 150.6 L12 151.0 L18 151.0 L24 150.7 L30 150.1 L36 149.2 L42 148.1 L48 146.6 L54 144.9 L60 143.0 L66 141.0 L72 138.7 L78 136.4 L84 134.0 L90 131.6 L96 129.2 L102 126.8 L108 124.6 L114 122.5 L120 120.6 L126 119.0 L132 117.6 L138 116.4 L144 115.7 L150 115.2 L156 115.1 L162 115.3 L168 115.9 L174 116.9 L180 118.2 L186 119.8 L192 121.8 L198 124.0 L204 126.4 L210 129.1 L216 132.0 L222 135.0 L228 138.1 L234 141.3 L240 144.4 L246 147.6 L252 150.6 L258 153.5 L264 156.2 L270 158.8 L276 161.1 L282 163.1 L288 164.8 L294 166.3 L300 167.4 L306 168.1 L312 168.6 L318 168.7 L324 168.5 L330 168.0 L336 167.2 L342 166.1 L348 164.8 L354 163.4 L360 161.7 L366 160.0 L372 158.2 L378 156.3 L384 154.5 L390 152.7 L396 151.0 L402 149.5 L408 148.1 L414 147.0 L420 146.1 L426 145.4 L432 145.0 L438 145.0 L444 145.2 L450 145.8 L456 146.6 L462 147.8 L468 149.2 L474 151.0 L480 152.9 L486 155.1 L492 157.5 L498 160.0 L504 162.7 L510 165.4 L516 168.1 L522 170.8 L528 173.4 L534 175.9 L540 178.3 L546 180.5 L552 182.4 L558 184.1 L564 185.5 L570 186.5 L576 187.2 L582 187.6 L588 187.6 L594 187.3 L600 186.6" style="--d:1.05s"></path><path d="M0 159.0 L6 157.8 L12 156.3 L18 154.6 L24 152.5 L30 150.3 L36 147.9 L42 145.4 L48 142.9 L54 140.4 L60 137.9 L66 135.6 L72 133.4 L78 131.4 L84 129.7 L90 128.3 L96 127.2 L102 126.6 L108 126.3 L114 126.4 L120 127.0 L126 128.0 L132 129.4 L138 131.3 L144 133.6 L150 136.2 L156 139.2 L162 142.5 L168 146.0 L174 149.8 L180 153.7 L186 157.8 L192 161.9 L198 166.0 L204 170.0 L210 173.9 L216 177.7 L222 181.2 L228 184.4 L234 187.4 L240 190.0 L246 192.2 L252 194.0 L258 195.3 L264 196.3 L270 196.7 L276 196.8 L282 196.4 L288 195.6 L294 194.5 L300 192.9 L306 191.1 L312 189.0 L318 186.6 L324 184.1 L330 181.5 L336 178.8 L342 176.0 L348 173.4 L354 170.8 L360 168.3 L366 166.1 L372 164.1 L378 162.4 L384 161.0 L390 159.9 L396 159.3 L402 158.9 L408 159.0 L414 159.5 L420 160.3 L426 161.5 L432 163.1 L438 164.9 L444 167.1 L450 169.4 L456 172.0 L462 174.7 L468 177.5 L474 180.4 L480 183.2 L486 186.0 L492 188.6 L498 191.1 L504 193.3 L510 195.3 L516 196.9 L522 198.2 L528 199.1 L534 199.6 L540 199.6 L546 199.2 L552 198.4 L558 197.1 L564 195.4 L570 193.2 L576 190.7 L582 187.8 L588 184.6 L594 181.2 L600 177.5" style="--d:1.40s"></path><path d="M0 168.0 L6 165.3 L12 162.5 L18 159.8 L24 157.2 L30 154.8 L36 152.6 L42 150.6 L48 149.0 L54 147.8 L60 147.0 L66 146.6 L72 146.7 L78 147.3 L84 148.4 L90 150.0 L96 152.1 L102 154.7 L108 157.6 L114 161.0 L120 164.8 L126 168.8 L132 173.1 L138 177.6 L144 182.2 L150 186.9 L156 191.5 L162 196.1 L168 200.5 L174 204.7 L180 208.6 L186 212.2 L192 215.4 L198 218.2 L204 220.5 L210 222.2 L216 223.5 L222 224.2 L228 224.3 L234 223.9 L240 223.0 L246 221.6 L252 219.6 L258 217.2 L264 214.5 L270 211.3 L276 207.9 L282 204.2 L288 200.4 L294 196.4 L300 192.5 L306 188.5 L312 184.7 L318 181.0 L324 177.5 L330 174.3 L336 171.5 L342 169.0 L348 166.9 L354 165.3 L360 164.1 L366 163.4 L372 163.2 L378 163.4 L384 164.1 L390 165.3 L396 166.8 L402 168.7 L408 170.9 L414 173.3 L420 176.0 L426 178.8 L432 181.7 L438 184.6 L444 187.4 L450 190.1 L456 192.7 L462 195.0 L468 197.0 L474 198.6 L480 199.9 L486 200.7 L492 201.0 L498 200.9 L504 200.2 L510 199.0 L516 197.3 L522 195.2 L528 192.5 L534 189.4 L540 185.8 L546 181.9 L552 177.7 L558 173.2 L564 168.5 L570 163.7 L576 158.8 L582 153.9 L588 149.1 L594 144.4 L600 139.9" style="--d:1.75s"></path><path d="M0 177.0 L6 175.7 L12 174.7 L18 173.9 L24 173.3 L30 173.1 L36 173.2 L42 173.6 L48 174.3 L54 175.3 L60 176.6 L66 178.1 L72 179.9 L78 182.0 L84 184.3 L90 186.7 L96 189.2 L102 191.8 L108 194.5 L114 197.1 L120 199.7 L126 202.2 L132 204.6 L138 206.7 L144 208.7 L150 210.4 L156 211.8 L162 213.0 L168 213.8 L174 214.2 L180 214.3 L186 214.0 L192 213.4 L198 212.4 L204 211.0 L210 209.4 L216 207.4 L222 205.2 L228 202.8 L234 200.1 L240 197.3 L246 194.4 L252 191.4 L258 188.4 L264 185.3 L270 182.4 L276 179.6 L282 176.9 L288 174.4 L294 172.1 L300 170.1 L306 168.3 L312 166.9 L318 165.7 L324 164.9 L330 164.4 L336 164.2 L342 164.3 L348 164.8 L354 165.5 L360 166.4 L366 167.6 L372 169.0 L378 170.6 L384 172.3 L390 174.0 L396 175.8 L402 177.6 L408 179.3 L414 181.0 L420 182.5 L426 183.8 L432 184.9 L438 185.8 L444 186.4 L450 186.8 L456 186.8 L462 186.5 L468 185.9 L474 185.0 L480 183.8 L486 182.3 L492 180.5 L498 178.4 L504 176.1 L510 173.6 L516 170.9 L522 168.1 L528 165.2 L534 162.3 L540 159.4 L546 156.5 L552 153.7 L558 151.1 L564 148.6 L570 146.4 L576 144.4 L582 142.7 L588 141.3 L594 140.2 L600 139.5" style="--d:2.10s"></path></svg>
+   </div>
+  </div>
+ </section>
  <section class="rt-sec rt-dark">
   <div class="rt-wrap"><span class="rt-knot" aria-hidden="true"></span>
    <div class="rt-head rt-rv"><h2 class="rt-h2">What we stand for.</h2><a class="rt-link" href="/mission">Our mission →</a></div>
@@ -2155,11 +2184,11 @@ html.pf-dark .grain{opacity:.03}
       <div>
         <p class="ph-meta"><span>03 · Work</span><span lang="ne">काम</span></p>
         <h1 class="display h1">What we're making, and what's next.</h1>
-        <p class="lead">One project in production, a background in community media, and a clear list of what we want to build.</p>
+        <p class="lead">Two projects in production, a background in community media, and a clear list of what we want to build.</p>
       </div>
       <div class="slate" aria-label="The studio right now">
         <p class="sl-head"><span>The studio right now</span><span id="slDate"></span></p>
-        <div class="sl-row"><b id="slNow">1</b><span>in production</span><i class="sl-vis sl-rec" aria-hidden="true"><em></em>Rolling</i></div>
+        <div class="sl-row"><b id="slNow">2</b><span>in production</span><i class="sl-vis sl-rec" aria-hidden="true"><em></em>Rolling</i></div>
         <div class="sl-row"><b id="slOn">2</b><span>ongoing</span><i class="sl-vis sl-run" aria-hidden="true"><em></em></i></div>
         <div class="sl-row"><b id="slIdeas">12</b><span>ideas in development</span><i class="sl-vis sl-dots" id="slDots" aria-hidden="true"></i></div>
       </div>
@@ -2186,6 +2215,7 @@ html.pf-dark .grain{opacity:.03}
       <div class="also-row">
         <article class="al kfx" data-belonging="soon"><span class="al-s">Coming soon</span><h3>Belonging, Vol. 1</h3><p>A yearly magazine of portraits and interviews with the people who make multicultural Australia. We're meeting people and taking photos for the first edition now.</p><a class="textlink" href="/magazine">See what's coming →</a></article>
         <article class="al kfx" data-belonging="live"><span class="al-s">Out now</span><h3>Belonging, Vol. 1</h3><p>A yearly magazine of portraits and interviews with the people who make multicultural Australia.</p><a class="textlink" href="/belonging">Look inside →</a></article>
+        <article class="al kfx"><span class="al-s">In production</span><h3>Woven Frequencies</h3><p>Our new interview show with artists from multicultural Australia: the music, where it comes from, and the stories woven through it.</p><a class="textlink" href="/portfolio">Follow the series →</a></article>
         <article class="al kfx"><span class="al-s">Ongoing</span><h3>Photography</h3><p>Documenting people, places and events as we go. See the results in the portfolio.</p><a class="textlink" href="/portfolio/photos">See the photos →</a></article>
         <article class="al kfx"><span class="al-s">Background</span><h3>CityVision TV</h3><p>Podcasts, documentary-style interviews and community stories for the Nepali diaspora in Australia. The experience that led to KRNBRY Studio.</p></article>
       </div>
@@ -3116,11 +3146,13 @@ const PORTFOLIO = {
     if (/^#[0-9a-f]{6}$/i.test(c || '')) { const n = parseInt(c.slice(1), 16), L = (0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) / 255; const fg = L > 0.6 ? '#1A1416' : '#F6F1EA'; return [c, fg, fg, c]; }
     return PC_COL.ink;
   };
+  const PC_NEW = ['woven-frequencies'];   // projects added after launch: shown even if your saved list is older
   const PC_STAGES = ['Idea', 'Development', 'Production', 'Post-production', 'Release'];
   function pcDefaults(fc, series){
     const d = [{ id: 'home', name: 'HOME', ne: 'घर', kind: 'Documentary', colour: 'navy', ids: ['AZvDm9CV8zY'], match: ['grandmother', 'grandfather', 'grandparent', 'buwa', 'muwa', 'aama', 'hajur', 'one home'], description: 'A spoken-word documentary about my grandparents, and the home they built.' }];
     const spare = ['pink', 'plum', 'sky', 'forest', 'ochre'];
     (series || []).forEach((s, i) => d.push({ id: s.id || ('s' + i), name: s.name, kind: 'Original series', colour: spare[i % spare.length], ids: s.ids || [], match: s.match || [], exclude: s.exclude || [], description: s.description || '' }));
+    d.push({ id: 'woven-frequencies', name: 'Woven Frequencies', kind: 'Interview series', status: 'production', stage: 2, colour: 'plum', ids: [], match: ['woven frequencies'], description: 'Our interview show with artists from multicultural Australia: the music, where it comes from, and the stories woven through it. With a game or two along the way.', note: 'First episode coming soon' });
     d.push({ id: 'where-we-work', name: 'Where We Work', ne: 'काम', kind: 'Documentary', status: 'production', stage: 2, colour: 'mint', ids: [], match: ['where we work'], description: 'Following rural and culturally diverse health workers across Australia: why they chose rural practice, and what their communities gain.', note: 'Made for the Australian Youth Film Festival' });
     return d;
   }
@@ -3146,7 +3178,9 @@ const PORTFOLIO = {
     const toc = document.getElementById('pfToc');
     if (!all.length) { filmsLoaded = false; return loadFilmsOld(); }
     filmsEl.innerHTML = ''; filmsEl.className = 'pc-wrap';
-    const projects = (Array.isArray(fcfg.projects) && fcfg.projects.length ? fcfg.projects : pcDefaults(fcfg, series)).filter(p => p && p.name && !p.hidden);
+    let projects = (Array.isArray(fcfg.projects) && fcfg.projects.length ? fcfg.projects.slice() : pcDefaults(fcfg, series));
+    if (Array.isArray(fcfg.projects) && fcfg.projects.length) { const gone = new Set(fcfg.removed || []), have = new Set(projects.map(p => p.id)); pcDefaults(fcfg, series).filter(p => PC_NEW.includes(p.id) && !have.has(p.id) && !gone.has(p.id)).forEach(p => projects.push(p)); }
+    projects = projects.filter(p => p && p.name && !p.hidden);
     const used = new Set(), chapters = [];
     projects.forEach(p => {
       const ids = p.ids || [], ex = new Set(p.exclude || []), m = (p.match || []).map(x => String(x).toLowerCase().trim()).filter(Boolean);
@@ -3821,7 +3855,7 @@ const PORTFOLIO = {
     const count = f => plans.filter(p => f === 'all' || p.dataset.c === f).length;
     $$('#p-work .filter').forEach(b => { const i = b.querySelector('i'); if (i) i.textContent = count(b.dataset.f); });
     const si = $('slIdeas'); if (si) si.textContent = plans.length;
-    const so = $('slOn'); if (so) so.textContent = $$('#p-work .al').filter(a => getComputedStyle(a).display !== 'none' && !a.hidden).length;
+    const so = $('slOn'); if (so) so.textContent = $$('#p-work .al').filter(a => getComputedStyle(a).display !== 'none' && !a.hidden && !/In production/.test(a.textContent)).length;
     const sd = $('slDate'); if (sd) sd.textContent = new Date().toLocaleDateString('en-AU', { month: 'long', year: 'numeric' });
   }
   // count-up on the slate when it comes into view
@@ -3989,6 +4023,5 @@ const PORTFOLIO = {
 })();
 /* RT-JS END */
 </script>
-<script src="/krnbry-game-popup.js" defer></script>
 </body>
 </html>

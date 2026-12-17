@@ -518,6 +518,16 @@ input[type=text],input[type=url],input[type=email],input:not([type]),textarea,se
     </section>
 
     <section class="panel">
+      <div class="panel-head"><div><h2>Link page</h2><p>What shows at the top of your link page (krnbrystudio.com/links), the one in your Instagram and TikTok bios.</p></div><a class="btn btn-line btn-sm" href="/links" target="_blank" rel="noopener">View link page ↗</a></div>
+      <div class="pj-body" style="padding:0">
+        <label>Top of the page<select id="lpTop"></select></label>
+        <label>Special feature card<select id="lpSpecial"></select></label>
+        <label>Feature card label<input type="text" id="lpLabel" placeholder="Our documentary"></label>
+      </div>
+      <p class="pj-hint">Leave the top on "Newest video" and it changes by itself whenever you post. The feature card stays put until you change it.</p>
+    </section>
+
+    <section class="panel">
       <div class="panel-head">
         <div><h2>Projects</h2><p>Each project is one coloured chapter on your Portfolio page, in this order. Videos join a project when their title contains one of its words, or when you pick the project for a video below.</p></div>
         <button class="btn btn-line btn-sm" id="fmNewSeries" type="button">+ New project</button>
@@ -1195,11 +1205,13 @@ input[type=text],input[type=url],input[type=email],input:not([type]),textarea,se
     const d = [{ id: 'home', name: 'HOME', ne: 'घर', kind: 'Documentary', colour: 'navy', ids: ['AZvDm9CV8zY'], match: ['grandmother', 'grandfather', 'grandparent', 'buwa', 'muwa', 'aama', 'hajur', 'one home'], exclude: [], description: 'A spoken-word documentary about my grandparents, and the home they built.' }];
     const spare = ['pink', 'plum', 'sky', 'forest', 'ochre'];
     (series || []).forEach((sr, i) => d.push({ id: sr.id || ('s' + i), name: sr.name, kind: 'Original series', colour: spare[i % spare.length], ids: (sr.ids || []).slice(), match: (sr.match || []).slice(), exclude: (sr.exclude || []).slice(), description: sr.description || '' }));
+    d.push({ id: 'woven-frequencies', name: 'Woven Frequencies', kind: 'Interview series', status: 'production', stage: 2, colour: 'plum', ids: [], match: ['woven frequencies'], exclude: [], description: 'Our interview show with artists from multicultural Australia: the music, where it comes from, and the stories woven through it. With a game or two along the way.', note: 'First episode coming soon' });
     d.push({ id: 'where-we-work', name: 'Where We Work', ne: 'काम', kind: 'Documentary', status: 'production', stage: 2, colour: 'mint', ids: [], match: ['where we work'], exclude: [], description: 'Following rural and culturally diverse health workers across Australia: why they chose rural practice, and what their communities gain.', note: 'Made for the Australian Youth Film Festival' });
     return d;
   }
   function pjNorm(){
     if (!Array.isArray(fmCur.projects) || !fmCur.projects.length) fmCur.projects = pjDefaults(fmCur.series);
+    else { const gone = new Set(fmCur.removed || []), have = new Set(fmCur.projects.map(p => p.id)); pjDefaults(fmCur.series).filter(p => ['woven-frequencies'].includes(p.id) && !have.has(p.id) && !gone.has(p.id)).forEach(p => fmCur.projects.push(p)); }
     fmCur.projects.forEach(p => { ['ids', 'match', 'exclude'].forEach(k => { if (!Array.isArray(p[k])) p[k] = []; }); });
   }
   const inProject = (p, v) => p.ids.includes(v.id) || (!p.exclude.includes(v.id) && p.match.some(m => m && (v.title || '').toLowerCase().includes(String(m).toLowerCase())));
@@ -1233,13 +1245,26 @@ input[type=text],input[type=url],input[type=email],input:not([type]),textarea,se
       q('.up').disabled = i === 0; q('.dn').disabled = i === fmCur.projects.length - 1;
       q('.up').onclick = () => { fmCur.projects.splice(i - 1, 0, fmCur.projects.splice(i, 1)[0]); fmRender(); };
       q('.dn').onclick = () => { fmCur.projects.splice(i + 1, 0, fmCur.projects.splice(i, 1)[0]); fmRender(); };
-      q('.del').onclick = () => { if (confirm('Delete the project "' + (p.name || 'Untitled') + '"? Its videos stay on your site.')) { fmCur.projects.splice(i, 1); fmRender(); } };
+      q('.del').onclick = () => { if (confirm('Delete the project "' + (p.name || 'Untitled') + '"? Its videos stay on your site.')) { if (p.id) fmCur.removed = (fmCur.removed || []).concat(p.id); fmCur.projects.splice(i, 1); fmRender(); } };
       const mine = all.filter(v => !claimed.has(v.id) && inProject(p, v)); mine.forEach(v => claimed.add(v.id));
       const sh = mine.filter(v => v.short).length;
       q('.pj-count').textContent = mine.length ? (mine.length - sh) + ' film' + (mine.length - sh === 1 ? '' : 's') + ' · ' + sh + ' Short' + (sh === 1 ? '' : 's') : 'No videos yet';
       se.appendChild(box);
     });
     if (!document.getElementById('pjKinds')) document.body.insertAdjacentHTML('beforeend', '<datalist id="pjKinds"><option value="Documentary"><option value="Original series"><option value="Short film"><option value="Music video"><option value="Interview"><option value="Commission"></datalist>');
+  }
+  function lpRender(all){
+    fmCur.links = fmCur.links || {};
+    const L = fmCur.links, opt = (v) => '<option value="' + v.id + '">' + escH((v.short ? 'Short: ' : '') + fmClean(v.title).slice(0, 70)) + '</option>';
+    const top = $('lpTop'), sp = $('lpSpecial'), lb = $('lpLabel'); if (!top) return;
+    top.innerHTML = '<option value="auto">Newest video (changes by itself)</option>' + all.map(opt).join('');
+    sp.innerHTML = '<option value="">HOME (default)</option><option value="none">No feature card</option>' + all.filter(v => !v.short).map(opt).join('');
+    top.value = L.top && all.some(v => v.id === L.top) ? L.top : 'auto';
+    sp.value = L.special === 'none' ? 'none' : (L.special && all.some(v => v.id === L.special) ? L.special : '');
+    lb.value = L.specialLabel || '';
+    top.onchange = () => { if (top.value === 'auto') delete L.top; else L.top = top.value; fmDirty(); };
+    sp.onchange = () => { if (!sp.value) delete L.special; else L.special = sp.value; fmDirty(); };
+    lb.oninput = () => { if (lb.value.trim()) L.specialLabel = lb.value.trim(); else delete L.specialLabel; fmDirty(); };
   }
   /* UP-PJ END */
   async function loadFilmsTab(force){
@@ -1272,7 +1297,7 @@ input[type=text],input[type=url],input[type=email],input:not([type]),textarea,se
       d.title = fmClean(v.title); d.querySelector('button').onclick = () => { fmCur.featured = fmCur.featured.filter(x => x !== id); fmRender(); }; pin.appendChild(d); });
     if (window.Sortable && pins.length > 1) fmSort = Sortable.create(pin, { animation: 180, forceFallback: true, onEnd: () => { fmCur.featured = [...pin.querySelectorAll('.fr-th')].map(x => x.dataset.key); fmRender(); } });
     // projects editor
-    pjRender(all);
+    pjRender(all); lpRender(all);
     // all videos
     const L = $('fmList'); L.innerHTML = '';
     all.forEach(v => {
