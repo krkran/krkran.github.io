@@ -524,7 +524,7 @@ input[type=text],input[type=url],input[type=email],input:not([type]),textarea,se
         <label>Special feature card<select id="lpSpecial"></select></label>
         <label>Feature card label<input type="text" id="lpLabel" placeholder="Our documentary"></label>
       </div>
-      <p class="pj-hint">Leave the top on "Newest video" and it changes by itself whenever you post. The feature card stays put until you change it.</p>
+      <p class="pj-hint">Leave the top on "Newest YouTube video" and it changes by itself whenever you post a full video (Shorts don't count). The feature card stays put until you change it.</p>
     </section>
 
     <section class="panel">
@@ -1257,7 +1257,7 @@ input[type=text],input[type=url],input[type=email],input:not([type]),textarea,se
     fmCur.links = fmCur.links || {};
     const L = fmCur.links, opt = (v) => '<option value="' + v.id + '">' + escH((v.short ? 'Short: ' : '') + fmClean(v.title).slice(0, 70)) + '</option>';
     const top = $('lpTop'), sp = $('lpSpecial'), lb = $('lpLabel'); if (!top) return;
-    top.innerHTML = '<option value="auto">Newest video (changes by itself)</option>' + all.map(opt).join('');
+    top.innerHTML = '<option value="auto">Newest YouTube video, not Shorts (changes by itself)</option>' + all.map(opt).join('');
     sp.innerHTML = '<option value="">HOME (default)</option><option value="none">No feature card</option>' + all.filter(v => !v.short).map(opt).join('');
     top.value = L.top && all.some(v => v.id === L.top) ? L.top : 'auto';
     sp.value = L.special === 'none' ? 'none' : (L.special && all.some(v => v.id === L.special) ? L.special : '');

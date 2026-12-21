@@ -92,6 +92,12 @@ body{overflow-x:hidden}
 .sp h2 #spNe{font-family:'Mukta',sans-serif;font-size:.6em;color:var(--spac,#FFC94D);margin-left:6px}
 .sp p{font-size:14px;line-height:1.5;opacity:.85;margin:8px 0 14px}
 .sp-row{display:flex;gap:8px;align-items:center}
+.sp-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.sp-th{position:relative;flex:none;width:124px;border-radius:12px;overflow:hidden;box-shadow:0 10px 24px -12px rgba(0,0,0,.55);transform:rotate(2deg);transition:transform .3s var(--ease)}
+.sp-th:hover{transform:rotate(0) scale(1.04)}
+.sp-th img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.sp-th span{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:rgba(246,241,232,.92)}
+.sp-th span::after{content:"";position:absolute;left:12px;top:9px;border-left:9px solid #141010;border-top:6px solid transparent;border-bottom:6px solid transparent}
 .sp-sh{display:flex;gap:6px;flex:1;min-width:0;overflow:hidden}
 .sp-sh img{width:44px;aspect-ratio:9/16;object-fit:cover;border-radius:7px;flex:none}
 .sp-bt{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
@@ -111,12 +117,13 @@ body{overflow-x:hidden}
 
   <a class="feat in" id="feat" style="animation-delay:.08s" href="https://www.youtube.com/watch?v=AZvDm9CV8zY" target="_blank" rel="noopener">
     <div class="th"><img id="featImg" src="https://i.ytimg.com/vi/AZvDm9CV8zY/maxresdefault.jpg" alt="HOME, a film about my grandparents"><span class="pl"></span><span class="new">new<br>film</span></div>
-    <div class="ft"><div><small id="featTag">Newest film · Watch now</small><b id="featTitle">HOME, a film about my grandparents</b></div><span class="yt">YouTube</span></div>
+    <div class="ft"><div><small id="featTag">Newest video · Watch now</small><b id="featTitle">HOME, a film about my grandparents</b></div><span class="yt">YouTube</span></div>
   </a>
 
   <section class="sp in" id="sp" style="animation-delay:.12s" aria-label="Featured documentary">
-    <small id="spTag">Our documentary</small>
-    <h2><span id="spName">HOME</span><span id="spNe" lang="ne">घर</span></h2>
+    <div class="sp-top"><div><small id="spTag">Our documentary</small>
+    <h2><span id="spName">HOME</span><span id="spNe" lang="ne">घर</span></h2></div>
+    <a class="sp-th" id="spThumb" href="https://www.youtube.com/watch?v=AZvDm9CV8zY" target="_blank" rel="noopener" aria-label="Watch the film"><img id="spThumbImg" src="https://i.ytimg.com/vi/AZvDm9CV8zY/mqdefault.jpg" alt=""><span aria-hidden="true"></span></a></div>
     <p id="spDesc">A spoken-word documentary about my grandparents, and the home they built.</p>
     <div class="sp-row"><div class="sp-sh" id="spShorts"></div></div>
     <div class="sp-bt"><a id="spWatch" href="https://www.youtube.com/watch?v=AZvDm9CV8zY" target="_blank" rel="noopener">▶ Watch the film</a><a id="spMore" href="https://krnbrystudio.com/portfolio" target="_blank" rel="noopener">Shorts and more</a></div>
@@ -134,7 +141,7 @@ body{overflow-x:hidden}
   <footer class="in" style="animation-delay:.3s"><span class="ty">धन्यवाद, thanks for stopping by</span>KRNBRY Studio Limited · Registered not-for-profit · ABN 71 704 475 347<br><a href="mailto:krnbrystudio@outlook.com">krnbrystudio@outlook.com</a></footer>
 </main>
 <script>
-/* LK-JS START: top card = newest video (or the one you pick in the uploader), special card = HOME (or your pick) */
+/* LK-JS START: top card = newest YouTube video, not a Short (or the one you pick in the uploader), special card = HOME (or your pick) */
 (function(){
   const COL = { navy:['#1E2B4D','#F4EFE8','#FFC94D'], pink:['#FF3E8A','#1A0F14','#FFD60A'], mint:['#7FD1C4','#10302B','#10302B'], cream:['#EFE4D2','#2A1E17','#2A1E17'], blush:['#F4A7B9','#2A1218','#2A1218'], red:['#B3122E','#F8EDEF','#F4A7B9'], forest:['#1F3D2B','#F1EAD8','#E9B44C'], plum:['#3B1F3F','#F4E9F0','#F4A7B9'], ochre:['#E9A23B','#2A1A08','#2A1A08'], sky:['#BFD7EA','#13263A','#13263A'] };
   const clean = t => (t || '').replace(/\s*\|\s*KRNBRY Studio\s*$/i, '').replace(/\s+#\S+/g, '').replace(/\s*\|\s*/g, ', ');
@@ -160,6 +167,7 @@ body{overflow-x:hidden}
       if (d != null) document.getElementById('spDesc').textContent = d;
       document.getElementById('spTag').textContent = L.specialLabel || (proj && proj.kind ? 'Our ' + proj.kind.toLowerCase() : 'Our documentary');
       document.getElementById('spWatch').href = yt(spId);
+      document.getElementById('spThumb').href = yt(spId); document.getElementById('spThumbImg').src = img(spId, 'mqdefault');
       if (proj && proj.id) document.getElementById('spMore').href = 'https://krnbrystudio.com/portfolio#ch-' + proj.id;
       const col = COL[(proj && proj.colour) || 'navy'] || COL.navy;
       sp.style.cssText += ';--spbg:' + col[0] + ';--spfg:' + col[1] + ';--spac:' + col[2];
@@ -173,16 +181,17 @@ body{overflow-x:hidden}
     }
     // top card
     let top = L.top && L.top !== 'auto' ? by.get(L.top) : null;
-    if (!top) top = all.find(x => x.id !== spId) || null;
+    if (!top) top = all.find(x => !x.short && x.id !== spId) || all.find(x => x.id !== spId) || null;   // the newest proper YouTube video, not a Short
     if (!top) { if (spId && sp) { sp.hidden = true; } return; }
     if (top.id === spId && sp) sp.hidden = true;
     document.getElementById('feat').href = yt(top.id);
     const fi = document.getElementById('featImg'); fi.onerror = function(){ this.onerror = null; this.src = img(top.id, 'hqdefault'); }; fi.onload = function(){ if (this.naturalWidth <= 120) { this.onload = null; this.src = img(top.id, 'hqdefault'); } }; fi.src = img(top.id, top.short ? 'oardefault' : 'maxresdefault'); fi.alt = clean(top.title);
-    document.getElementById('featTitle').textContent = clean(top.title);
+    const parts = (top.title || '').replace(/\s+#\S+/g, '').split('|').map(x => x.trim()).filter(x => x && !/^KRNBRY Studio$/i.test(x));
+    document.getElementById('featTitle').textContent = parts[0] || clean(top.title);
     const days = (Date.now() - new Date(top.published)) / 864e5;
-    document.getElementById('featTag').textContent = (top.short ? 'Newest short' : 'Newest film') + ' · Watch now';
+    document.getElementById('featTag').textContent = parts.length > 1 ? 'New · ' + parts.slice(1).join(' · ') : (top.short ? 'Newest short' : 'Newest video') + ' · Watch now';
     const badge = document.querySelector('#feat .new'); if (badge) badge.hidden = !(days < 21);
-    if (badge) badge.innerHTML = top.short ? 'new<br>short' : 'new<br>film';
+    if (badge) badge.innerHTML = top.short ? 'new<br>short' : 'new<br>video';
   }).catch(() => {});
 })();
 /* LK-JS END */
